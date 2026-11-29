@@ -286,8 +286,9 @@ async function refresh(){
 document.getElementById('refresh').addEventListener('click',refresh);
 
 function render(){
+  const ageWord=ageText(DATA.built).replace(' old','');
   document.getElementById('sub').textContent =
-    `All calls, both desks · data as of ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}) · nothing here is advice`;
+    `All calls, both desks · newest call ${ageWord} ago (${DATA.built.replace('T',' ').replace('Z',' UTC')}) · nothing here is advice`;
   document.getElementById('desks').innerHTML =
     Object.keys(DATA.desks).map(k=>deskCard(DATA.desks[k],k)).join('');
   renderTable();
