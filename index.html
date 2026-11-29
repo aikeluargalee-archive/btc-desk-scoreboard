@@ -38,10 +38,18 @@ h2{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--dim)
 .empty{color:var(--dim);font-size:13px;padding:8px 0}
 svg.spark{display:block;margin-top:8px}
 footer{color:var(--dim);font-size:11.5px;margin-top:26px;line-height:1.7}
+#refresh{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;
+ padding:9px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#refresh:hover{border-color:var(--gold);color:var(--gold)}
+#refresh[disabled]{opacity:.55;cursor:default}
+#status.ok{color:var(--up)}#status.warn{color:var(--gold)}#status.bad{color:var(--down)}
 </style></head>
 <body><div class="wrap">
-<h1>BTC Desk</h1>
-<div class="sub" id="sub"></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+  <div><h1>BTC Desk</h1><div class="sub" id="sub"></div></div>
+  <button id="refresh" title="Pull the newest published data">⟳ Refresh</button>
+</div>
+<div class="sub" id="status" style="margin-top:-8px"></div>
 
 <div class="grid" id="desks"></div>
 
@@ -142,9 +150,51 @@ function renderTable(){
   }).join('');
 }
 
+function ageText(iso){
+  const t=Date.parse(iso); if(!Number.isFinite(t))return'';
+  const mins=(Date.now()-t)/6e4;
+  if(mins<-5)return'stamp is ahead of this machine\u2019s clock';
+  if(mins<1)return'just now';
+  if(mins<60)return Math.round(mins)+' min old';
+  const h=mins/60;
+  if(h<48)return h.toFixed(1)+' h old';
+  return Math.round(h/24)+' d old';
+}
+function setStatus(kind,msg){const el=document.getElementById('status');el.className=kind||'';el.textContent=msg||'';}
+
+let refreshBusy=false;
+async function refresh(){
+  if(refreshBusy)return;
+  const btn=document.getElementById('refresh');
+  refreshBusy=true;btn.disabled=true;setStatus('','checking for newer data…');
+  try{
+    if(location.protocol==='file:'){
+      setStatus('warn','Offline copy — the button only works on the hosted page. Re-open the file to see what was baked in.');
+      return;
+    }
+    const r=await fetch('data.json?cb='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const fresh=await r.json();
+    if(!fresh||!fresh.desks)throw new Error('unreadable payload');
+    if(fresh.built&&fresh.built===DATA.built){
+      setStatus('ok',`Already newest — data as of ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}).`);
+    }else{
+      for(const k of Object.keys(DATA.desks))delete DATA.desks[k];
+      Object.assign(DATA,fresh);
+      render();
+      setStatus('ok',`Updated to ${fresh.built.replace('T',' ').replace('Z',' UTC')} (${ageText(fresh.built)}).`);
+    }
+  }catch(e){
+    setStatus('bad','Could not refresh — '+e.message+'. The page still shows the copy it was opened with.');
+  }finally{
+    refreshBusy=false;btn.disabled=false;
+  }
+}
+document.getElementById('refresh').addEventListener('click',refresh);
+
 function render(){
   document.getElementById('sub').textContent =
-    `All calls, both desks · built ${DATA.built} · nothing here is advice`;
+    `All calls, both desks · data as of ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}) · nothing here is advice`;
   document.getElementById('desks').innerHTML =
     Object.keys(DATA.desks).map(k=>deskCard(DATA.desks[k],k)).join('');
   renderTable();
