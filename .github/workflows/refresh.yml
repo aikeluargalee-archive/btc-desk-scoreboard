@@ -1,0 +1,39 @@
+name: refresh market state
+
+# Keeps the scoreboard's "now" strip current without any machine of the user's being awake.
+# It does NOT invent ledger rows: only a real desk run appends a call. What it does is price the
+# existing calls against a live spot and shout when a grade is overdue.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-state
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Write state.json
+        run: python tools/state.py
+      - name: Commit if changed
+        run: |
+          git config user.name  "desk-scoreboard"
+          git config user.email "desk@localhost"
+          git add state.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "state $(date -u +'%d %b %Y %H:%M UTC')"
+            git push
+          fi
