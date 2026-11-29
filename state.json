@@ -1,32 +1,32 @@
 {
- "asof": "2026-11-29T05:32:33Z",
- "change_24h_pct": -0.59,
+ "asof": "2026-11-29T05:35:30Z",
+ "change_24h_pct": -0.58,
  "desks": {
   "milo3": {
-   "age_hours": 3.3,
-   "down": 2026.0,
+   "age_hours": 3.4,
+   "down": 58103.21,
    "grade_overdue": false,
    "graded": false,
    "side": "inside",
    "spot": 59266.14,
-   "to_down_pct": -96.59,
-   "to_up_pct": 1.44,
+   "to_down_pct": -2.19,
+   "to_up_pct": 1.45,
    "up": 60266.01,
    "utc": "2026-11-29T02:12:00Z"
   },
   "milo4": {
-   "age_hours": 3.1,
+   "age_hours": 3.2,
    "down": 58750.0,
    "grade_overdue": false,
    "graded": false,
    "side": "inside",
    "spot": 59342.82,
-   "to_down_pct": -1.11,
+   "to_down_pct": -1.1,
    "to_up_pct": 1.41,
    "up": 60243.1,
    "utc": "2026-11-29T02:25:22Z"
   }
  },
- "price": 59407.7,
+ "price": 59405.4,
  "source": "OKX"
 }

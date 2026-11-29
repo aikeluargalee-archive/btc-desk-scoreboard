@@ -63,8 +63,9 @@ def levels_from(obj):
     down = obj.get("settle_level_down") or obj.get("settle_level")
     if up is None and down is None:
         text = (obj.get("desk") or {}).get("settles") or ""
-        nums = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]{3,}(?:\.\d+)?", text)]
-        nums = [n for n in nums if n > 1000]
+        text = re.sub(r"\d{4}-\d{2}-\d{2}T[0-9:]+Z?", " ", text)
+        nums = [float(n.replace(",", "")) for n in re.findall(r"\d[\d,]{4,}(?:\.\d+)?", text)]
+        nums = [n for n in nums if 10000 <= n <= 10 ** 7]
         if len(nums) >= 2:
             up, down = nums[0], nums[1]
     return up, down
