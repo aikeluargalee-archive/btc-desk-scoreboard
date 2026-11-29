@@ -220,6 +220,7 @@ function renderNow(st,live){
   const tag=live?`LIVE · ${live.name} · checked ${clockNow()}`:`${(st.source||'—')} · ${(st.asof||'').replace('T',' ').replace('Z',' UTC')}`;
   document.getElementById('nowsrc').textContent=tag;
   const chg=live&&live.chg!=null?live.chg:(st?st.change_24h_pct:null);
+  window.__nowPrice=price; window.__nowSrc=(live?live.name:(st&&st.source)||'');
   const parts=[`<span class="nowprice">${money(price)}</span>`];
   if(chg!=null)parts.push(`<span class="kv"><b>24h</b><span class="${chg>0?'bullish':'bearish'}">${fmtPct(chg)}</span></span>`);
   for(const k of Object.keys(DATA.desks)){
@@ -278,8 +279,8 @@ async function refresh(){
     const fresh=await r.json();
     if(!fresh||!fresh.desks)throw new Error('unreadable payload');
     if(fresh.built&&fresh.built===DATA.built){
-      const lp=document.getElementById('nowsrc').textContent;
-      setStatus('ok',`Checked ${clockNow()} — ${lp}. Record unchanged since ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}).`);
+      const px=(window.__nowPrice!=null)?'$'+Number(window.__nowPrice).toLocaleString(undefined,{maximumFractionDigits:2}):'price';
+      setStatus('ok',`Checked ${clockNow()} — ${px} from ${window.__nowSrc||'the exchange'}. Record unchanged since ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}).`);
     }else{
       for(const k of Object.keys(DATA.desks))delete DATA.desks[k];
       Object.assign(DATA,fresh);
