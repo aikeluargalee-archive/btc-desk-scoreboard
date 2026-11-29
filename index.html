@@ -175,7 +175,7 @@ function ageText(iso){
 }
 function setStatus(kind,msg){const el=document.getElementById('status');el.className=kind||'';el.textContent=msg||'';}
 
-function sideText(s){return s==='above'?'above settle level':s==='below'?'below settle level':s==='inside'?'between the two levels':'no levels parsed';}
+function sideText(s){return s==='above'?'above the ceiling':s==='below'?'below the floor':s==='inside'?'inside the levels':'no levels to read';}
 function renderNow(st){
   if(!st){return;}
   document.getElementById('nowsrc').textContent=(st.source||'—')+' · '+(st.asof||'').replace('T',' ').replace('Z',' UTC');
@@ -185,9 +185,8 @@ function renderNow(st){
   for(const k of desks){
     const d=st.desks[k]; if(!d)continue;
     const name=DATA.desks[k].label;
-    const dist=d.side==='above'?`${d.to_down_pct}% to the floor`
-      :d.side==='below'?`${d.to_up_pct}% to the ceiling`
-      :`${d.to_up_pct}% up / ${d.to_down_pct}% down`;
+    const a=x=>Math.abs(x).toFixed(2)+'%';
+    const dist=`ceiling ${a(d.to_up_pct)} · floor ${a(d.to_down_pct)}`;
     const overdue=d.grade_overdue?` · <span class="pill below">grade overdue</span>`:'';
     const oldCall=d.age_hours>30?` · <span class="pill below">desk silent ${Math.round(d.age_hours)}h</span>`:'';
     parts.push(`<span class="kv" style="min-width:auto"><b>${name}</b>
@@ -224,12 +223,12 @@ async function refresh(){
     const fresh=await r.json();
     if(!fresh||!fresh.desks)throw new Error('unreadable payload');
     if(fresh.built&&fresh.built===DATA.built){
-      setStatus('ok',`Already newest — data as of ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}).`);
+      setStatus('ok',`Record already current — newest call ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}). Market re-priced just now.`);
     }else{
       for(const k of Object.keys(DATA.desks))delete DATA.desks[k];
       Object.assign(DATA,fresh);
       render();
-      setStatus('ok',`Updated to ${fresh.built.replace('T',' ').replace('Z',' UTC')} (${ageText(fresh.built)}).`);
+      setStatus('ok',`Updated — newest call now ${fresh.built.replace('T',' ').replace('Z',' UTC')} (${ageText(fresh.built)}).`);
     }
   }catch(e){
     setStatus('bad','Could not refresh — '+e.message+'. The page still shows the copy it was opened with.');
