@@ -84,7 +84,7 @@ footer{color:var(--dim);font-size:11.5px;margin-top:26px;line-height:1.7}
 <footer id="foot"></footer>
 </div>
 <script>
-const DATA = {"built":"2026-11-29T02:25:22Z","desks":{"milo3":{"label":"Milo3","sub":"snapshot-fed \u00b7 4 workers \u00b7 graded by code","calls":[{"utc":"2026-11-27T16:42:00Z","snapshot":"2026-11-27T16:36:43Z","spot":60440.98,"bias":"BEARISH-LEANING NEUTRAL","strength":"","p24":0.44,"p72":0.43,"up":null,"down":null,"settles":"completed 4h close below 59,787.33 (S1) confirms; completed 1h close above 62,412.23 (R2) kills","falsifier":"","grade":{"hit_24h":true,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.1936,"move_24h_pct":-1.562,"price_24h":59496.72},"run":1,"workers":4,"strikes":0,"note":"","regime_score":null},{"utc":"2026-11-27T16:55:34Z","snapshot":"2026-11-27T16:47:33Z","spot":60163.85,"bias":"BEARISH-LEANING NEUTRAL","strength":"","p24":0.45,"p72":0.46,"up":null,"down":null,"settles":"completed 4h close below 58,792.37 confirms the lean; completed 4h close above 61,707.41 voids it","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.2025,"move_24h_pct":-1.109,"price_24h":59496.72,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.109,"price_24h":59496.72},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.109,"price_24h":59496.72},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.2642,"move_24h_pct":-1.109,"price_24h":59496.72},"generalist":{"hit_24h":true,"brier_24h":0.1849,"move_24h_pct":-1.109,"price_24h":59496.72}}},"run":2,"workers":4,"strikes":2,"note":"","regime_score":null},{"utc":"2026-11-27T17:14:06Z","snapshot":"2026-11-27T17:09:46Z","spot":59945.27,"bias":"BEARISH LEAN","strength":"","p24":0.44,"p72":0.43,"up":null,"down":null,"settles":"completed 4h close below 58,792.37 confirms; completed 4h close above 61,622.38 voids","falsifier":"","grade":{"hit_24h":true,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.1936,"move_24h_pct":-0.596,"price_24h":59588.28,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-0.596,"price_24h":59588.28},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-0.596,"price_24h":59588.28},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.253,"move_24h_pct":-0.596,"price_24h":59588.28},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2025,"move_24h_pct":-0.596,"price_24h":59588.28}}},"run":3,"workers":4,"strikes":3,"note":"","regime_score":null},{"utc":"2026-11-28T03:45:00Z","snapshot":"2026-11-28T03:19:27Z","spot":59970.01,"bias":"BEARISH-LEANING NEUTRAL","strength":"NEUTRAL","p24":0.48,"p72":0.46,"up":null,"down":null,"settles":"up: completed 4h close above 60,345.39 (SMA50 4h) | down: completed 4h close below 58,792.37 (27 Nov 12:00Z bar low)","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.031,"price_24h":59352.01},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.031,"price_24h":59352.01},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.2652,"move_24h_pct":-1.031,"price_24h":59352.01},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2025,"move_24h_pct":-1.031,"price_24h":59352.01}},"brier_24h":0.2304,"move_24h_pct":-1.031,"price_24h":59352.01,"regime_hit_24h":"ABSTAIN"},"run":4,"workers":4,"strikes":5,"note":"","regime_score":-22.7},{"utc":"2026-11-28T04:20:00Z","snapshot":"2026-11-28T04:00:58Z","spot":60063.62,"bias":"BEARISH-LEANING NEUTRAL","strength":"RISK-OFF","p24":0.46,"p72":0.44,"up":null,"down":null,"settles":"up: completed 4h close above 62,248.91 (20-bar high, verified against bars) | down: completed 4h close below 57,300.38 (20-bar low, verified against bars)","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.283,"price_24h":59293.03},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.283,"price_24h":59293.03},"rules":{"hit_24h":true,"brier_24h":0.184,"move_24h_pct":-1.283,"price_24h":59293.03},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2116,"move_24h_pct":-1.283,"price_24h":59293.03}},"brier_24h":0.2116,"move_24h_pct":-1.283,"price_24h":59293.03,"regime_hit_24h":true},"run":5,"workers":4,"strikes":0,"note":"","regime_score":-35.8},{"utc":"2026-11-28T08:05:00Z","snapshot":"2026-11-28T07:31:58Z","spot":59727.34,"bias":"BEARISH-LEANING NEUTRAL","strength":"RISK-OFF","p24":0.46,"p72":0.43,"up":null,"down":null,"settles":"up: completed 4h close above 60,298.53 (50-bar 4h average) ends the lean | down: completed 4h close below 57,300.38 (20-bar low) confirms it","falsifier":"","grade":{"hit_24h":null,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{},"always_abstain":{},"rules":{},"generalist":{}}},"run":6,"workers":4,"strikes":2,"note":"","regime_score":-35.9},{"utc":"2026-11-29T02:12:00Z","snapshot":"2026-11-29T01:50:09Z","spot":59266.14,"bias":"BEARISH","strength":"RISK-OFF","p24":0.44,"p72":0.41,"up":null,"down":null,"settles":"up: completed 4h close above 60,266.01 (high of the bar opened 2026-11-28T00:00Z) ends the lean | down: completed 4h close below 58,103.21 (20-bar low) confirms it","falsifier":"","grade":{"hit_24h":null,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{},"always_abstain":{},"rules":{},"generalist":{}}},"run":7,"workers":4,"strikes":5,"note":"","regime_score":-35.9}],"stats":{"scored":5,"hits":2,"misses":0,"abstains":3,"ungraded":2,"brier":0.2063,"bench":0.2025,"moves":[-1.562,-1.109,-0.596,-1.031,-1.283],"one_way":true}},"milo4":{"label":"Milo4","sub":"web-fed \u00b7 6 seats \u00b7 graded by its own chief","calls":[{"utc":"2026-11-29T01:19:50Z","snapshot":"2026-11-29T01:19:50Z","spot":59195.32,"bias":"BEARISH","strength":"weak","p24":0.44,"p72":0.4,"up":null,"down":58750.0,"settles":"","falsifier":"4h close above 60,243.1","grade":{},"run":null,"workers":6,"strikes":0,"note":"3 of 5 evidence seats, 0 collapsed by URL, 2 independent bear pillars","regime_score":null,"settle_by":"2026-11-30T01:19:50Z"},{"utc":"2026-11-29T02:25:22Z","snapshot":"2026-11-29T02:25:22Z","spot":59342.82,"bias":"BEARISH","strength":"weak","p24":0.44,"p72":0.41,"up":60243.1,"down":58750.0,"settles":"","falsifier":"first net-positive US spot ETF print on 30 Nov with a 4h close above 60,243.1","grade":{},"run":null,"workers":6,"strikes":0,"note":"3 of 5 evidence seats bearish after collapse from 5 seats: EVENT+ONCHAIN merged on the onchainbeat SAFU URL and on ETF-flow sign strength; 1 abstention (STRUCTURE); 0 bullish","regime_score":null,"settle_by":"2026-12-01T00:00:00Z"}],"stats":{"scored":0,"hits":0,"misses":0,"abstains":0,"ungraded":2,"brier":null,"bench":null,"moves":[],"one_way":false}}}};
+const DATA = {"built":"2026-11-29T02:25:22Z","desks":{"milo3":{"label":"Milo3","sub":"snapshot-fed \u00b7 4 workers \u00b7 graded by code","calls":[{"utc":"2026-11-27T16:42:00Z","snapshot":"2026-11-27T16:36:43Z","spot":60440.98,"bias":"BEARISH-LEANING NEUTRAL","strength":"","p24":0.44,"p72":0.43,"up":null,"down":null,"settles":"completed 4h close below 59,787.33 (S1) confirms; completed 1h close above 62,412.23 (R2) kills","falsifier":"","grade":{"hit_24h":true,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.1936,"move_24h_pct":-1.562,"price_24h":59496.72},"run":1,"workers":4,"strikes":0,"note":"","regime_score":null},{"utc":"2026-11-27T16:55:34Z","snapshot":"2026-11-27T16:47:33Z","spot":60163.85,"bias":"BEARISH-LEANING NEUTRAL","strength":"","p24":0.45,"p72":0.46,"up":null,"down":null,"settles":"completed 4h close below 58,792.37 confirms the lean; completed 4h close above 61,707.41 voids it","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.2025,"move_24h_pct":-1.109,"price_24h":59496.72,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.109,"price_24h":59496.72},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.109,"price_24h":59496.72},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.2642,"move_24h_pct":-1.109,"price_24h":59496.72},"generalist":{"hit_24h":true,"brier_24h":0.1849,"move_24h_pct":-1.109,"price_24h":59496.72}}},"run":2,"workers":4,"strikes":2,"note":"","regime_score":null},{"utc":"2026-11-27T17:14:06Z","snapshot":"2026-11-27T17:09:46Z","spot":59945.27,"bias":"BEARISH LEAN","strength":"","p24":0.44,"p72":0.43,"up":null,"down":null,"settles":"completed 4h close below 58,792.37 confirms; completed 4h close above 61,622.38 voids","falsifier":"","grade":{"hit_24h":true,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.1936,"move_24h_pct":-0.596,"price_24h":59588.28,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-0.596,"price_24h":59588.28},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-0.596,"price_24h":59588.28},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.253,"move_24h_pct":-0.596,"price_24h":59588.28},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2025,"move_24h_pct":-0.596,"price_24h":59588.28}}},"run":3,"workers":4,"strikes":3,"note":"","regime_score":null},{"utc":"2026-11-28T03:45:00Z","snapshot":"2026-11-28T03:19:27Z","spot":59970.01,"bias":"BEARISH-LEANING NEUTRAL","strength":"NEUTRAL","p24":0.48,"p72":0.46,"up":null,"down":null,"settles":"up: completed 4h close above 60,345.39 (SMA50 4h) | down: completed 4h close below 58,792.37 (27 Nov 12:00Z bar low)","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.031,"price_24h":59352.01},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.031,"price_24h":59352.01},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.2652,"move_24h_pct":-1.031,"price_24h":59352.01},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2025,"move_24h_pct":-1.031,"price_24h":59352.01}},"brier_24h":0.2304,"move_24h_pct":-1.031,"price_24h":59352.01,"regime_hit_24h":"ABSTAIN"},"run":4,"workers":4,"strikes":5,"note":"","regime_score":-22.7},{"utc":"2026-11-28T04:20:00Z","snapshot":"2026-11-28T04:00:58Z","spot":60063.62,"bias":"BEARISH-LEANING NEUTRAL","strength":"RISK-OFF","p24":0.46,"p72":0.44,"up":null,"down":null,"settles":"up: completed 4h close above 62,248.91 (20-bar high, verified against bars) | down: completed 4h close below 57,300.38 (20-bar low, verified against bars)","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.283,"price_24h":59293.03},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.283,"price_24h":59293.03},"rules":{"hit_24h":true,"brier_24h":0.184,"move_24h_pct":-1.283,"price_24h":59293.03},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2116,"move_24h_pct":-1.283,"price_24h":59293.03}},"brier_24h":0.2116,"move_24h_pct":-1.283,"price_24h":59293.03,"regime_hit_24h":true},"run":5,"workers":4,"strikes":0,"note":"","regime_score":-35.8},{"utc":"2026-11-28T08:05:00Z","snapshot":"2026-11-28T07:31:58Z","spot":59727.34,"bias":"BEARISH-LEANING NEUTRAL","strength":"RISK-OFF","p24":0.46,"p72":0.43,"up":null,"down":null,"settles":"up: completed 4h close above 60,298.53 (50-bar 4h average) ends the lean | down: completed 4h close below 57,300.38 (20-bar low) confirms it","falsifier":"","grade":{"hit_24h":null,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{},"always_abstain":{},"rules":{},"generalist":{}}},"run":6,"workers":4,"strikes":2,"note":"","regime_score":-35.9},{"utc":"2026-11-29T02:12:00Z","snapshot":"2026-11-29T01:50:09Z","spot":59266.14,"bias":"BEARISH","strength":"RISK-OFF","p24":0.44,"p72":0.41,"up":null,"down":null,"settles":"up: completed 4h close above 60,266.01 (high of the bar opened 2026-11-28T00:00Z) ends the lean | down: completed 4h close below 58,103.21 (20-bar low) confirms it","falsifier":"","grade":{"hit_24h":null,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{},"always_abstain":{},"rules":{},"generalist":{}}},"run":7,"workers":4,"strikes":5,"note":"","regime_score":-35.9}],"stats":{"scored":5,"hits":2,"misses":0,"abstains":3,"ungraded":2,"brier":0.2063,"bench":0.2025,"moves":[-1.562,-1.109,-0.596,-1.031,-1.283],"one_way":true},"levels":{"up":60266.01,"down":58103.21,"age_hours":3.6}},"milo4":{"label":"Milo4","sub":"web-fed \u00b7 6 seats \u00b7 graded by its own chief","calls":[{"utc":"2026-11-29T01:19:50Z","snapshot":"2026-11-29T01:19:50Z","spot":59195.32,"bias":"BEARISH","strength":"weak","p24":0.44,"p72":0.4,"up":null,"down":58750.0,"settles":"","falsifier":"4h close above 60,243.1","grade":{},"run":null,"workers":6,"strikes":0,"note":"3 of 5 evidence seats, 0 collapsed by URL, 2 independent bear pillars","regime_score":null,"settle_by":"2026-11-30T01:19:50Z"},{"utc":"2026-11-29T02:25:22Z","snapshot":"2026-11-29T02:25:22Z","spot":59342.82,"bias":"BEARISH","strength":"weak","p24":0.44,"p72":0.41,"up":60243.1,"down":58750.0,"settles":"","falsifier":"first net-positive US spot ETF print on 30 Nov with a 4h close above 60,243.1","grade":{},"run":null,"workers":6,"strikes":0,"note":"3 of 5 evidence seats bearish after collapse from 5 seats: EVENT+ONCHAIN merged on the onchainbeat SAFU URL and on ETF-flow sign strength; 1 abstention (STRUCTURE); 0 bullish","regime_score":null,"settle_by":"2026-12-01T00:00:00Z"}],"stats":{"scored":0,"hits":0,"misses":0,"abstains":0,"ungraded":2,"brier":null,"bench":null,"moves":[],"one_way":false},"levels":{"up":60243.1,"down":58750.0,"age_hours":3.4}}}};
 const LIVE = {}; // filled if the .jsonl beside this file can be fetched
 
 function cls(b){b=(b||'').toUpperCase();
@@ -176,36 +176,76 @@ function ageText(iso){
 function setStatus(kind,msg){const el=document.getElementById('status');el.className=kind||'';el.textContent=msg||'';}
 
 function sideText(s){return s==='above'?'above the ceiling':s==='below'?'below the floor':s==='inside'?'inside the levels':'no levels to read';}
-function renderNow(st){
-  if(!st){return;}
-  document.getElementById('nowsrc').textContent=(st.source||'—')+' · '+(st.asof||'').replace('T',' ').replace('Z',' UTC');
-  const desks=Object.keys(st.desks||{});
-  const parts=[`<span class="nowprice">${money(st.price)}</span>`];
-  if(st.change_24h_pct!=null)parts.push(`<span class="kv"><b>24h</b><span class="${st.change_24h_pct>0?'bullish':'bearish'}">${st.change_24h_pct>0?'+':''}${st.change_24h_pct}%</span></span>`);
-  for(const k of desks){
-    const d=st.desks[k]; if(!d)continue;
-    const name=DATA.desks[k].label;
+function fmtPct(x){return (x>0?'+':'')+x.toFixed(2)+'%';}
+
+// Price straight from the exchange, in the browser: the button then shows THIS second, not the last
+// workflow run. Distances are recomputed here for the same reason — a live price beside stale
+// distances would contradict itself on screen.
+async function livePrice(){
+  const sources=[
+    ['OKX','https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT', j=>{
+      const d=j.data[0]; return {price:+d.last, open:+d.open24h}; }],
+    ['Coinbase','https://api.coinbase.com/v2/prices/BTC-USD/spot', j=>{
+      const p=+j.data.amount; return {price:p, open:null}; }]
+  ];
+  for(const [name,url,pick] of sources){
+    try{
+      const r=await fetch(url,{cache:'no-store'});
+      if(!r.ok)continue;
+      const v=pick(await r.json());
+      if(!Number.isFinite(v.price)||v.price<=0)continue;
+      return {name,price:v.price,open:v.open,
+              chg:(v.open?Math.round((v.price/v.open-1)*10000)/100:null)};
+    }catch(e){/* try the next venue */}
+  }
+  return null;
+}
+
+function renderNow(st,live){
+  if(!st&&!live)return;
+  const price=(live&&live.price)||(st&&st.price);
+  if(!price)return;
+  const tag=live?`LIVE · ${live.name}`:`${(st.source||'—')} · ${(st.asof||'').replace('T',' ').replace('Z',' UTC')}`;
+  document.getElementById('nowsrc').textContent=tag;
+  const chg=live&&live.chg!=null?live.chg:(st?st.change_24h_pct:null);
+  const parts=[`<span class="nowprice">${money(price)}</span>`];
+  if(chg!=null)parts.push(`<span class="kv"><b>24h</b><span class="${chg>0?'bullish':'bearish'}">${fmtPct(chg)}</span></span>`);
+  for(const k of Object.keys(DATA.desks)){
+    const baked=DATA.desks[k].levels||{};
+    const d=(st&&st.desks&&st.desks[k])||baked;
+    const upLv=d.up??baked.up, dnLv=d.down??baked.down;
+    if(upLv==null||dnLv==null){continue;}
+    const side=price>upLv?'above':(price<dnLv?'below':'inside');
+    const toUp=(upLv/price-1)*100, toDown=(dnLv/price-1)*100;
     const a=x=>Math.abs(x).toFixed(2)+'%';
-    const dist=`ceiling ${a(d.to_up_pct)} · floor ${a(d.to_down_pct)}`;
-    const overdue=d.grade_overdue?` · <span class="pill below">grade overdue</span>`:'';
-    const oldCall=d.age_hours>30?` · <span class="pill below">desk silent ${Math.round(d.age_hours)}h</span>`:'';
-    parts.push(`<span class="kv" style="min-width:auto"><b>${name}</b>
-      <span><span class="pill ${d.side||''}">${sideText(d.side)}</span> ${dist}${overdue}${oldCall}</span></span>`);
+    const overdue=d.grade_overdue?' · <span class="pill below">grade overdue</span>':'';
+    const oldCall=((d.age_hours??baked.age_hours)>30)?` · <span class="pill below">desk silent ${Math.round(d.age_hours)}h</span>`:'';
+    parts.push(`<span class="kv" style="min-width:auto"><b>${DATA.desks[k].label}</b>
+      <span><span class="pill ${side}">${sideText(side)}</span> ceiling ${a(toUp)} · floor ${a(toDown)}${overdue}${oldCall}</span></span>`);
   }
   document.getElementById('nowbody').innerHTML=parts.join('');
 }
+
 async function pullState(){
-  if(location.protocol==='file:'){document.getElementById('nowbody').innerHTML=
-    '<span class="empty">Offline copy — open the hosted page to see where price is now.</span>';return null;}
+  if(location.protocol==='file:')return null;
   try{
     const r=await fetch('state.json?cb='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const st=await r.json(); renderNow(st); return st;
+    return await r.json();
   }catch(e){
-    document.getElementById('nowbody').innerHTML=
-      '<span class="empty">Market state unavailable — '+e.message+'. The calls below are still the published record.</span>';
+    console.warn('state.json unavailable:',e.message);
     return null;
   }
+}
+async function paintNow(){
+  const st=await pullState();
+  const live=await livePrice();
+  if(!st&&!live){
+    document.getElementById('nowbody').innerHTML=
+      '<span class="empty">Market state unavailable — the calls below are still the published record.</span>';
+    return;
+  }
+  renderNow(st,live);
 }
 let refreshBusy=false;
 async function refresh(){
@@ -217,7 +257,7 @@ async function refresh(){
       setStatus('warn','Offline copy — the button only works on the hosted page. Re-open the file to see what was baked in.');
       return;
     }
-    await pullState();
+    await paintNow();
     const r=await fetch('data.json?cb='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     const fresh=await r.json();
@@ -249,5 +289,5 @@ function render(){
     `Milo3 is graded by <code>desk.py</code>; Milo4 by its own chief. An ungraded desk has no record — only opinions.`;
 }
 render();
-if(location.protocol!=='file:')pullState();
+if(location.protocol!=='file:')paintNow();
 </script></body></html>
