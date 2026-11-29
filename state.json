@@ -1,6 +1,6 @@
 {
- "asof": "2026-11-29T06:23:55Z",
- "change_24h_pct": -0.49,
+ "asof": "2026-11-29T06:25:39Z",
+ "change_24h_pct": -0.43,
  "desks": {
   "milo3": {
    "age_hours": 4.2,
@@ -9,8 +9,8 @@
    "graded": false,
    "side": "inside",
    "spot": 59266.14,
-   "to_down_pct": -2.35,
-   "to_up_pct": 1.29,
+   "to_down_pct": -2.4,
+   "to_up_pct": 1.24,
    "up": 60266.01,
    "utc": "2026-11-29T02:12:00Z"
   },
@@ -21,12 +21,12 @@
    "graded": false,
    "side": "inside",
    "spot": 59342.82,
-   "to_down_pct": -1.26,
-   "to_up_pct": 1.25,
+   "to_down_pct": -1.31,
+   "to_up_pct": 1.2,
    "up": 60243.1,
    "utc": "2026-11-29T02:25:22Z"
   }
  },
- "price": 59499.1,
+ "price": 59529.9,
  "source": "OKX"
 }
