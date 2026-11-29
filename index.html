@@ -50,6 +50,8 @@ footer{color:var(--dim);font-size:11.5px;margin-top:26px;line-height:1.7}
 .pill.above{color:var(--up);border-color:var(--up)}
 .pill.below{color:var(--down);border-color:var(--down)}
 .pill.inside{color:var(--dim)}
+@keyframes nowflash{0%{background:rgba(212,166,74,.16)}100%{background:transparent}}
+.flash{animation:nowflash .7s ease-out;border-radius:8px}
 </style></head>
 <body><div class="wrap">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
@@ -181,6 +183,10 @@ function callAgeHours(k){
   const t=Date.parse(last.utc); if(!Number.isFinite(t))return null;
   return (Date.now()-t)/3.6e6;
 }
+function clockNow(){
+  const d=new Date();
+  return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+}
 function sideText(s){return s==='above'?'above the ceiling':s==='below'?'below the floor':s==='inside'?'inside the levels':'no levels to read';}
 function fmtPct(x){return (x>0?'+':'')+x.toFixed(2)+'%';}
 
@@ -211,7 +217,7 @@ function renderNow(st,live){
   if(!st&&!live)return;
   const price=(live&&live.price)||(st&&st.price);
   if(!price)return;
-  const tag=live?`LIVE · ${live.name}`:`${(st.source||'—')} · ${(st.asof||'').replace('T',' ').replace('Z',' UTC')}`;
+  const tag=live?`LIVE · ${live.name} · checked ${clockNow()}`:`${(st.source||'—')} · ${(st.asof||'').replace('T',' ').replace('Z',' UTC')}`;
   document.getElementById('nowsrc').textContent=tag;
   const chg=live&&live.chg!=null?live.chg:(st?st.change_24h_pct:null);
   const parts=[`<span class="nowprice">${money(price)}</span>`];
@@ -230,7 +236,9 @@ function renderNow(st,live){
     parts.push(`<span class="kv" style="min-width:auto"><b>${DATA.desks[k].label}</b>
       <span><span class="pill ${side}">${sideText(side)}</span> ceiling ${a(toUp)} · floor ${a(toDown)}${overdue}${oldCall}</span></span>`);
   }
-  document.getElementById('nowbody').innerHTML=parts.join('');
+  const el=document.getElementById('nowbody');
+  el.innerHTML=parts.join('');
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 }
 
 async function pullState(){
@@ -270,12 +278,13 @@ async function refresh(){
     const fresh=await r.json();
     if(!fresh||!fresh.desks)throw new Error('unreadable payload');
     if(fresh.built&&fresh.built===DATA.built){
-      setStatus('ok',`Record already current — newest call ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}). Market re-priced just now.`);
+      const lp=document.getElementById('nowsrc').textContent;
+      setStatus('ok',`Checked ${clockNow()} — ${lp}. Record unchanged since ${DATA.built.replace('T',' ').replace('Z',' UTC')} (${ageText(DATA.built)}).`);
     }else{
       for(const k of Object.keys(DATA.desks))delete DATA.desks[k];
       Object.assign(DATA,fresh);
       render();
-      setStatus('ok',`Updated — newest call now ${fresh.built.replace('T',' ').replace('Z',' UTC')} (${ageText(fresh.built)}).`);
+      setStatus('ok',`Checked ${clockNow()} — record UPDATED to ${fresh.built.replace('T',' ').replace('Z',' UTC')} (${ageText(fresh.built)}).`);
     }
   }catch(e){
     setStatus('bad','Could not refresh — '+e.message+'. The page still shows the copy it was opened with.');
