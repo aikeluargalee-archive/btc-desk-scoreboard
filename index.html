@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTC Desk — scoreboard</title>
+<style>
+:root{--bg:#0b0d10;--panel:#14181d;--line:#232a32;--ink:#e8edf2;--dim:#8b98a5;--gold:#d4a64a;
+--up:#3fb950;--down:#f0616d;--flat:#8b98a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 14px 60px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font-size:19px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 2px;font-weight:600}
+.sub{color:var(--dim);font-size:12px;margin-bottom:18px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.desk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.desk-name{font-size:16px;font-weight:600;letter-spacing:.04em}
+.desk-sub{color:var(--dim);font-size:11.5px}
+.big{font-size:30px;font-weight:600;letter-spacing:-.01em}
+.big small{font-size:13px;color:var(--dim);font-weight:400;letter-spacing:0}
+.bearish{color:var(--down)}.bullish{color:var(--up)}.neutral{color:var(--flat)}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.kv{min-width:96px}
+.kv b{display:block;font-size:11px;color:var(--dim);font-weight:500;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.kv span{font-size:15px;font-variant-numeric:tabular-nums}
+.levels{font-variant-numeric:tabular-nums;font-size:13.5px}
+td,th{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.scroll{overflow-x:auto}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--dim);margin:26px 0 8px;font-weight:600}
+.plain{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#cfd8e0}
+.plain b{color:var(--ink)}
+.plain li{margin:6px 0}
+.empty{color:var(--dim);font-size:13px;padding:8px 0}
+svg.spark{display:block;margin-top:8px}
+footer{color:var(--dim);font-size:11.5px;margin-top:26px;line-height:1.7}
+</style></head>
+<body><div class="wrap">
+<h1>BTC Desk</h1>
+<div class="sub" id="sub"></div>
+
+<div class="grid" id="desks"></div>
+
+<h2>Every call</h2>
+<div class="card scroll"><table id="calls"><thead></thead><tbody></tbody></table></div>
+
+<h2>What the numbers mean</h2>
+<div class="plain">
+<ul>
+<li><b>Bias</b> is the lean of that run's evidence, not a forecast of the next candle.</li>
+<li><b>P(up)</b> is the probability the desk gave that price is higher 24h and 72h later. 0.50 is a coin.</li>
+<li><b>Settles</b> is the price that decides whether the lean was right — two 4h closes through it.</li>
+<li><b>Brier</b> scores calibration: mean of (P(up) − outcome)². Lower is better; always saying 50% scores 0.25, so anything above 0.25 is worse than a coin toss.</li>
+<li><b>ABSTAIN</b> is recorded when P(up) sits inside 0.45–0.55: the desk declined to lean, which is a valid call and is scored separately.</li>
+<li><b>Ungraded</b> means the outcome does not exist yet. A desk with no graded calls has no record, however confident it sounds.</li>
+</ul>
+</div>
+
+<footer id="foot"></footer>
+</div>
+<script>
+const DATA = {"built":"2026-11-29T05:00:25Z","desks":{"milo3":{"label":"Milo3","sub":"snapshot-fed \u00b7 4 workers \u00b7 graded by code","calls":[{"utc":"2026-11-27T16:42:00Z","snapshot":"2026-11-27T16:36:43Z","spot":60440.98,"bias":"BEARISH-LEANING NEUTRAL","strength":"","p24":0.44,"p72":0.43,"up":null,"down":null,"settles":"completed 4h close below 59,787.33 (S1) confirms; completed 1h close above 62,412.23 (R2) kills","falsifier":"","grade":{"hit_24h":true,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.1936,"move_24h_pct":-1.562,"price_24h":59496.72},"run":1,"workers":4,"strikes":0,"note":"","regime_score":null},{"utc":"2026-11-27T16:55:34Z","snapshot":"2026-11-27T16:47:33Z","spot":60163.85,"bias":"BEARISH-LEANING NEUTRAL","strength":"","p24":0.45,"p72":0.46,"up":null,"down":null,"settles":"completed 4h close below 58,792.37 confirms the lean; completed 4h close above 61,707.41 voids it","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.2025,"move_24h_pct":-1.109,"price_24h":59496.72,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.109,"price_24h":59496.72},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.109,"price_24h":59496.72},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.2642,"move_24h_pct":-1.109,"price_24h":59496.72},"generalist":{"hit_24h":true,"brier_24h":0.1849,"move_24h_pct":-1.109,"price_24h":59496.72}}},"run":2,"workers":4,"strikes":2,"note":"","regime_score":null},{"utc":"2026-11-27T17:14:06Z","snapshot":"2026-11-27T17:09:46Z","spot":59945.27,"bias":"BEARISH LEAN","strength":"","p24":0.44,"p72":0.43,"up":null,"down":null,"settles":"completed 4h close below 58,792.37 confirms; completed 4h close above 61,622.38 voids","falsifier":"","grade":{"hit_24h":true,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"brier_24h":0.1936,"move_24h_pct":-0.596,"price_24h":59588.28,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-0.596,"price_24h":59588.28},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-0.596,"price_24h":59588.28},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.253,"move_24h_pct":-0.596,"price_24h":59588.28},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2025,"move_24h_pct":-0.596,"price_24h":59588.28}}},"run":3,"workers":4,"strikes":3,"note":"","regime_score":null},{"utc":"2026-11-28T03:45:00Z","snapshot":"2026-11-28T03:19:27Z","spot":59970.01,"bias":"BEARISH-LEANING NEUTRAL","strength":"NEUTRAL","p24":0.48,"p72":0.46,"up":null,"down":null,"settles":"up: completed 4h close above 60,345.39 (SMA50 4h) | down: completed 4h close below 58,792.37 (27 Nov 12:00Z bar low)","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.031,"price_24h":59352.01},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.031,"price_24h":59352.01},"rules":{"hit_24h":"ABSTAIN","brier_24h":0.2652,"move_24h_pct":-1.031,"price_24h":59352.01},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2025,"move_24h_pct":-1.031,"price_24h":59352.01}},"brier_24h":0.2304,"move_24h_pct":-1.031,"price_24h":59352.01,"regime_hit_24h":"ABSTAIN"},"run":4,"workers":4,"strikes":5,"note":"","regime_score":-22.7},{"utc":"2026-11-28T04:20:00Z","snapshot":"2026-11-28T04:00:58Z","spot":60063.62,"bias":"BEARISH-LEANING NEUTRAL","strength":"RISK-OFF","p24":0.46,"p72":0.44,"up":null,"down":null,"settles":"up: completed 4h close above 62,248.91 (20-bar high, verified against bars) | down: completed 4h close below 57,300.38 (20-bar low, verified against bars)","falsifier":"","grade":{"hit_24h":"ABSTAIN","hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.283,"price_24h":59293.03},"always_abstain":{"hit_24h":"ABSTAIN","brier_24h":0.25,"move_24h_pct":-1.283,"price_24h":59293.03},"rules":{"hit_24h":true,"brier_24h":0.184,"move_24h_pct":-1.283,"price_24h":59293.03},"generalist":{"hit_24h":"ABSTAIN","brier_24h":0.2116,"move_24h_pct":-1.283,"price_24h":59293.03}},"brier_24h":0.2116,"move_24h_pct":-1.283,"price_24h":59293.03,"regime_hit_24h":true},"run":5,"workers":4,"strikes":0,"note":"","regime_score":-35.8},{"utc":"2026-11-28T08:05:00Z","snapshot":"2026-11-28T07:31:58Z","spot":59727.34,"bias":"BEARISH-LEANING NEUTRAL","strength":"RISK-OFF","p24":0.46,"p72":0.43,"up":null,"down":null,"settles":"up: completed 4h close above 60,298.53 (50-bar 4h average) ends the lean | down: completed 4h close below 57,300.38 (20-bar low) confirms it","falsifier":"","grade":{"hit_24h":null,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{},"always_abstain":{},"rules":{},"generalist":{}}},"run":6,"workers":4,"strikes":2,"note":"","regime_score":-35.9},{"utc":"2026-11-29T02:12:00Z","snapshot":"2026-11-29T01:50:09Z","spot":59266.14,"bias":"BEARISH","strength":"RISK-OFF","p24":0.44,"p72":0.41,"up":null,"down":null,"settles":"up: completed 4h close above 60,266.01 (high of the bar opened 2026-11-28T00:00Z) ends the lean | down: completed 4h close below 58,103.21 (20-bar low) confirms it","falsifier":"","grade":{"hit_24h":null,"hit_72h":null,"falsifier_triggered":null,"scored_at":null,"baselines":{"coinflip":{},"always_abstain":{},"rules":{},"generalist":{}}},"run":7,"workers":4,"strikes":5,"note":"","regime_score":-35.9}],"stats":{"scored":5,"hits":2,"misses":0,"abstains":3,"ungraded":2,"brier":0.2063,"bench":0.2025,"moves":[-1.562,-1.109,-0.596,-1.031,-1.283],"one_way":true}},"milo4":{"label":"Milo4","sub":"web-fed \u00b7 6 seats \u00b7 graded by its own chief","calls":[{"utc":"2026-11-29T01:19:50Z","snapshot":"2026-11-29T01:19:50Z","spot":59195.32,"bias":"BEARISH","strength":"weak","p24":0.44,"p72":0.4,"up":null,"down":58750.0,"settles":"","falsifier":"4h close above 60,243.1","grade":{},"run":null,"workers":6,"strikes":0,"note":"3 of 5 evidence seats, 0 collapsed by URL, 2 independent bear pillars","regime_score":null,"settle_by":"2026-11-30T01:19:50Z"},{"utc":"2026-11-29T02:25:22Z","snapshot":"2026-11-29T02:25:22Z","spot":59342.82,"bias":"BEARISH","strength":"weak","p24":0.44,"p72":0.41,"up":60243.1,"down":58750.0,"settles":"","falsifier":"first net-positive US spot ETF print on 30 Nov with a 4h close above 60,243.1","grade":{},"run":null,"workers":6,"strikes":0,"note":"3 of 5 evidence seats bearish after collapse from 5 seats: EVENT+ONCHAIN merged on the onchainbeat SAFU URL and on ETF-flow sign strength; 1 abstention (STRUCTURE); 0 bullish","regime_score":null,"settle_by":"2026-12-01T00:00:00Z"}],"stats":{"scored":0,"hits":0,"misses":0,"abstains":0,"ungraded":2,"brier":null,"bench":null,"moves":[],"one_way":false}}}};
+const LIVE = {}; // filled if the .jsonl beside this file can be fetched
+
+function cls(b){b=(b||'').toUpperCase();
+  if(b.includes('BULL'))return'bullish'; if(b.includes('BEAR'))return'bearish'; return'neutral';}
+function money(v){return v==null?'—':'$'+Number(v).toLocaleString(undefined,{maximumFractionDigits:2})}
+function pct(v){return v==null?'—':Number(v).toFixed(2)}
+function gradeOf(c){const g=c.grade||{};
+  if(g.hit_24h===true)return'hit'; if(g.hit_24h===false)return'miss';
+  if(g.hit_24h==='ABSTAIN')return'abstain';
+  return'ungraded';}
+function brierOf(c){const g=c.grade||{};const b=g.brier_24h??g.brier;return b==null?null:Number(b);}
+
+function deskCard(d,key){
+  const calls=(d.calls||[]).slice().sort((a,b)=>(b.utc||'').localeCompare(a.utc||''));
+  const last=calls[0];
+  if(!last) return `<div class="card"><div class="desk-name">${d.label}</div>
+    <div class="empty">No calls logged yet.</div></div>`;
+  const s=d.stats||{};
+  const spark=calls.slice(0,24).reverse().map(c=>c.p24).filter(v=>v!=null);
+  const regime=(last.regime_score!=null)?` · regime ${last.regime_score>0?'+':''}${last.regime_score}`:'';
+  return `<div class="card">
+    <div class="desk-h"><div><div class="desk-name">${d.label}</div>
+      <div class="desk-sub">${d.sub||''}</div></div>
+      <span class="tag">${calls.length} call${calls.length===1?'':'s'}</span></div>
+    <div class="big ${cls(last.bias)}">${(last.bias||'—')}</div>
+    ${(last.strength||regime)?`<div class="desk-sub" style="margin-top:-2px">${last.strength||''}${regime}</div>`:''}
+    <div class="levels" style="margin-top:6px">spot ${money(last.spot)} · ${(last.utc||'').replace('T',' ').replace('Z',' UTC')}</div>
+    ${spark.length>3?`<svg class="spark" width="100%" height="26" viewBox="0 0 100 26" preserveAspectRatio="none">
+      <polyline fill="none" stroke="#d4a64a" stroke-width="1.2" points="${
+        spark.map((v,i)=>`${(i/(spark.length-1)*100).toFixed(2)},${(26-(v-0.35)/(0.65-0.35)*26).toFixed(2)}`).join(' ')}"/></svg>`:''}
+    <div class="row">
+      <div class="kv"><b>P(up) 24h</b><span>${pct(last.p24)}</span></div>
+      <div class="kv"><b>P(up) 72h</b><span>${pct(last.p72)}</span></div>
+      <div class="kv"><b>Decided</b><span>${s.hits??0} / ${(s.hits??0)+(s.misses??0)}</span></div>
+      <div class="kv"><b>Abstains</b><span>${s.abstains??0}</span></div>
+      <div class="kv"><b>Ungraded</b><span>${s.ungraded??calls.length}</span></div>
+    </div>
+    <div class="row">
+      <div class="kv"><b>Brier</b><span>${s.brier==null?'—':s.brier.toFixed(3)}</span></div>
+      <div class="kv"><b>Constant lean</b><span>${s.bench==null?'—':s.bench.toFixed(3)}</span></div>
+      <div class="kv" style="flex:1;min-width:150px"><b>Sample</b><span style="font-size:12px;color:#cfd8e0">${
+        s.scored?`${s.scored} scored${s.one_way?' · all one direction':''}`:'nothing scored yet'}</span></div>
+    </div>
+    <div class="row">
+      <div class="kv" style="min-width:100%"><b>Settles</b><span style="font-size:12.5px;color:#cfd8e0">${
+        last.settles? last.settles.replace(/\s*\|\s*/g,'<br>')
+        : `up ${money(last.up)} · down ${money(last.down)}`}</span></div>
+    </div>
+  </div>`;
+}
+
+function renderTable(){
+  const rows=[];
+  for(const k of Object.keys(DATA.desks)){
+    const d=DATA.desks[k];
+    for(const c of (d.calls||[])){
+      rows.push({desk:d.label,label:d.sub,...c});
+    }
+  }
+  rows.sort((a,b)=>(b.utc||'').localeCompare(a.utc||''));
+  const head=['Desk','UTC','Spot','Bias','P24','P72','Settles','Strikes','Grade'];
+  document.querySelector('#calls thead').innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  document.querySelector('#calls tbody').innerHTML=rows.map(r=>{
+    const settles=r.settles? r.settles.replace(/</g,'&lt;').slice(0,150)
+      : `${money(r.up)} / ${money(r.down)}`;
+    return `<tr>
+      <td><b>${r.desk}</b></td>
+      <td class="num">${(r.utc||'').replace('T',' ').replace('Z','')}</td>
+      <td class="num">${money(r.spot)}</td>
+      <td class="${cls(r.bias)}">${r.bias}</td>
+      <td class="num">${pct(r.p24)}</td>
+      <td class="num">${pct(r.p72)}</td>
+      <td style="font-size:12px;color:#cfd8e0">${settles}</td>
+      <td class="num">${r.strikes??0}</td>
+      <td><span class="tag">${gradeOf(r)}</span></td></tr>`;
+  }).join('');
+}
+
+function render(){
+  document.getElementById('sub').textContent =
+    `All calls, both desks · built ${DATA.built} · nothing here is advice`;
+  document.getElementById('desks').innerHTML =
+    Object.keys(DATA.desks).map(k=>deskCard(DATA.desks[k],k)).join('');
+  renderTable();
+  document.getElementById('foot').innerHTML =
+    `Calls are recorded before the outcome exists and graded by code, never by the desk that made them.<br>`+
+    `Milo3 is graded by <code>desk.py</code>; Milo4 by its own chief. An ungraded desk has no record — only opinions.`;
+}
+render();
+</script></body></html>
